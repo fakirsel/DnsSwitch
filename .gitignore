@@ -1,0 +1,15 @@
+# Gradle and build outputs
+.gradle/
+build/
+app/build/
+
+# Local machine and IDE files
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing keys
+*.jks
+*.keystore
