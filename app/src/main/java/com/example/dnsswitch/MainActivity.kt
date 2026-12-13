@@ -205,8 +205,9 @@ class MainActivity : Activity() {
         contentDescription = label
         addView(icon(res, Color.WHITE, 22))
         addView(tv(label, 11f, Color.parseColor("#C8D3EE"), true).apply {
+            gravity = Gravity.CENTER
             setPadding(0, dp(4), 0, 0)
-        })
+        }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         setOnClickListener { click() }
     }
 
