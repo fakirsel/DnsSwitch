@@ -52,6 +52,10 @@
     <string name="auto_on_short">Seçili ağlarda kendiliğinden duraklatılır</string>
     <string name="auto_off_short">Kapalı · Kurallar uygulanmıyor</string>
     <string name="language">Dil</string>
+    <string name="theme">Tema</string>
+    <string name="theme_nordic">Kuzey Grisi</string>
+    <string name="theme_obsidian">Obsidyen</string>
+    <string name="theme_light">Açık</string>
     <string name="lang_system">Sistem</string>
     <string name="toast_loc_first">Önce konum iznini ver (Ayarlar)</string>
     <string name="toast_no_write">Ayar yazma izni yok (Ayarlar\'a bak)</string>

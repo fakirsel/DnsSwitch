@@ -29,6 +29,7 @@ DNS Switch handles this automatically in the background without occupying Androi
 - **History Log:** Keeps the last 30 DNS state changes locally.
 - **Privacy First:** Zero external dependencies, zero analytics, **no `INTERNET` permission**.
 - **Multi-language UI:** Automatically follows device language (English, Türkçe, Deutsch, Español) with manual override in Settings.
+- **Themes:** Switch between **Nordic Slate**, **Obsidian**, and **Light** themes in Settings.
 
 ---
 

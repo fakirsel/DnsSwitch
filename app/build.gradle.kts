@@ -4,7 +4,7 @@ android {
     compileSdk = 34
     defaultConfig {
         applicationId = "com.example.dnsswitch"
-        minSdk = 31; targetSdk = 34; versionCode = 3; versionName = "1.2"
+        minSdk = 31; targetSdk = 34; versionCode = 4; versionName = "1.3"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

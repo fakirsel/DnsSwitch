@@ -52,6 +52,10 @@
     <string name="auto_on_short">Se pausa automáticamente en redes seleccionadas</string>
     <string name="auto_off_short">Desactivado · Reglas inactivas</string>
     <string name="language">Idioma</string>
+    <string name="theme">Tema</string>
+    <string name="theme_nordic">Gris nórdico</string>
+    <string name="theme_obsidian">Obsidiana</string>
+    <string name="theme_light">Claro</string>
     <string name="lang_system">Sistema</string>
     <string name="toast_loc_first">Concede primero el permiso de ubicación (Ajustes)</string>
     <string name="toast_no_write">No hay permiso para modificar ajustes (consulta Ajustes)</string>

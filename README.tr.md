@@ -29,6 +29,7 @@ DNS Switch, başka bir VPN uygulamasını engellemeden bu geçişi arka planda o
 - **İşlem Geçmişi:** Son 30 DNS değişikliğini cihaz içinde kaydeder.
 - **Gizlilik Odaklı:** Harici kütüphane yok, analiz/takip yok, **`INTERNET` izni yok**.
 - **Çoklu Dil Desteği:** Cihaz dilini otomatik algılar (Türkçe, İngilizce, Almanca, İspanyolca) ve Ayarlar'dan değiştirilebilir.
+- **Tema Seçenekleri:** Ayarlar'dan **Kuzey Grisi**, **Obsidyen** ve **Açık** temaları arasında anında geçiş yapabilirsin.
 
 ---
 

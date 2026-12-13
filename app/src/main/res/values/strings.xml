@@ -52,6 +52,10 @@
     <string name="auto_on_short">Automatically pauses on selected networks</string>
     <string name="auto_off_short">Off · Rules are not active</string>
     <string name="language">Language</string>
+    <string name="theme">Theme</string>
+    <string name="theme_nordic">Nordic Slate</string>
+    <string name="theme_obsidian">Obsidian</string>
+    <string name="theme_light">Light</string>
     <string name="lang_system">System</string>
     <string name="toast_loc_first">Grant location permission first (Settings)</string>
     <string name="toast_no_write">No settings-write permission (see Settings)</string>
