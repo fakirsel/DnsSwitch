@@ -201,13 +201,9 @@ class MainActivity : Activity() {
 
     private fun navItem(res: Int, label: String, click: () -> Unit): View = lin(false).apply {
         gravity = Gravity.CENTER
-        setPadding(0, dp(10), 0, dp(10))
+        setPadding(0, dp(16), 0, dp(16))
         contentDescription = label
-        addView(icon(res, Color.WHITE, 22))
-        addView(tv(label, 11f, Color.parseColor("#C8D3EE"), true).apply {
-            gravity = Gravity.CENTER
-            setPadding(0, dp(4), 0, 0)
-        }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        addView(icon(res, Color.WHITE, 26))
         setOnClickListener { click() }
     }
 
