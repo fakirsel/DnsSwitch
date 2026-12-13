@@ -3,8 +3,11 @@
     <string name="app_name" translatable="false">DNS Switch</string>
     <string name="dns_server">DNS Server</string>
     <string name="custom_dns">Custom DNS</string>
+    <string name="status_off">Off</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_paused_sub">%1$s · temporarily off</string>
+    <string name="status_paused_sub_generic">Temporarily off</string>
     <string name="setup_warn">⚠ Setup incomplete. Tap to finish permissions in Settings</string>
-    <string name="auto_off_hint">Auto-switch is off · Turn on in Settings</string>
     <string name="avail_nets">Connected Wi-Fi Networks</string>
     <string name="avail_sub">Networks you connect to are listed here</string>
     <string name="pick_net">Add manually</string>
@@ -12,9 +15,8 @@
     <string name="mobile_nets">Mobile Networks</string>
     <string name="mobile_sub">Private DNS off on mobile data</string>
     <string name="selected_nets">Selected Networks</string>
-    <string name="selected_sub">Private DNS off on selected networks</string>
+    <string name="selected_sub">Private DNS off on these networks</string>
     <string name="no_selected">No selected networks</string>
-    <string name="long_press_remove">Long-press a network to remove it.</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
@@ -29,7 +31,7 @@
     <string name="dns_hint">e.g. dns.adguard.com</string>
     <string name="quick_pick">Quick pick</string>
     <string name="info_title">How it works</string>
-    <string name="info_body">The top switch turns Private DNS on or off manually. When Auto-switch is on in Settings, Private DNS is temporarily turned off on a selected Wi-Fi network or a mobile network whose switch is on, and stays on everywhere else.</string>
+    <string name="info_body">The top switch turns Private DNS on or off manually. When Auto-switch is on, Private DNS is temporarily paused on a selected Wi-Fi network or a mobile network whose switch is on, and stays on everywhere else.</string>
     <string name="history">History</string>
     <string name="settings">Settings</string>
     <string name="no_history">No history yet.</string>
@@ -47,7 +49,8 @@
     <string name="open">Open</string>
     <string name="copied">Command copied</string>
     <string name="auto_switch">Auto-switch</string>
-    <string name="auto_desc">Automatically turns Private DNS off on selected networks and on elsewhere</string>
+    <string name="auto_on_short">Automatically pauses on selected networks</string>
+    <string name="auto_off_short">Off · Rules are not active</string>
     <string name="language">Language</string>
     <string name="lang_system">System</string>
     <string name="toast_loc_first">Grant location permission first (Settings)</string>

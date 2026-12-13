@@ -3,8 +3,11 @@
     <string name="app_name" translatable="false">DNS Switch</string>
     <string name="dns_server">DNS Sunucusu</string>
     <string name="custom_dns">Özel DNS</string>
+    <string name="status_off">Kapalı</string>
+    <string name="status_paused">Duraklatıldı</string>
+    <string name="status_paused_sub">%1$s · geçici olarak kapalı</string>
+    <string name="status_paused_sub_generic">Geçici olarak kapalı</string>
     <string name="setup_warn">⚠ Kurulum eksik. Dokun: Ayarlar\'dan izinleri tamamla</string>
-    <string name="auto_off_hint">Otomatik geçiş kapalı · Ayarlar\'dan aç</string>
     <string name="avail_nets">Bağlanılan Wi-Fi Ağları</string>
     <string name="avail_sub">Bağlandığın ağlar burada listelenir</string>
     <string name="pick_net">Ağı elle ekle</string>
@@ -12,9 +15,8 @@
     <string name="mobile_nets">Mobil Ağlar</string>
     <string name="mobile_sub">Mobil veride Private DNS kapalı</string>
     <string name="selected_nets">Seçili Ağlar</string>
-    <string name="selected_sub">Seçili ağlarda Private DNS kapalı</string>
+    <string name="selected_sub">Bu ağlarda Private DNS kapalı</string>
     <string name="no_selected">Seçili ağ yok</string>
-    <string name="long_press_remove">Ağı kaldırmak için uzun bas.</string>
     <string name="save">Kaydet</string>
     <string name="cancel">İptal</string>
     <string name="ok">Tamam</string>
@@ -29,7 +31,7 @@
     <string name="dns_hint">örn. dns.adguard.com</string>
     <string name="quick_pick">Hızlı seçim</string>
     <string name="info_title">Nasıl çalışır?</string>
-    <string name="info_body">Üstteki anahtar Private DNS\'i elle açıp kapatır. Ayarlar\'daki Otomatik geçiş açıksa, seçili bir Wi-Fi ağına veya anahtarı açık bir mobil ağa bağlanınca Private DNS geçici olarak kapanır; diğer ağlarda açık kalır.</string>
+    <string name="info_body">Üstteki anahtar Private DNS\'i elle açıp kapatır. Otomatik geçiş açıksa, seçili bir Wi-Fi ağına veya anahtarı açık bir mobil ağa bağlanınca Private DNS geçici olarak duraklatılır; diğer ağlarda açık kalır.</string>
     <string name="history">Geçmiş</string>
     <string name="settings">Ayarlar</string>
     <string name="no_history">Henüz kayıt yok.</string>
@@ -47,7 +49,8 @@
     <string name="open">Aç</string>
     <string name="copied">Komut kopyalandı</string>
     <string name="auto_switch">Otomatik geçiş</string>
-    <string name="auto_desc">Seçili ağlara bağlanınca Private DNS kendiliğinden kapanır, diğer ağlarda açılır</string>
+    <string name="auto_on_short">Seçili ağlarda kendiliğinden duraklatılır</string>
+    <string name="auto_off_short">Kapalı · Kurallar uygulanmıyor</string>
     <string name="language">Dil</string>
     <string name="lang_system">Sistem</string>
     <string name="toast_loc_first">Önce konum iznini ver (Ayarlar)</string>

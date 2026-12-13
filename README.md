@@ -51,7 +51,7 @@ DNS Switch handles this automatically in the background without occupying Androi
 3. Open **DNS Switch → Settings → Permissions** and grant the remaining Android permissions:
    - **Location + Background Location ("Allow all the time"):** Required by Android to read the current Wi-Fi SSID in the background.
    - **Phone State (optional):** Needed only to distinguish SIM 1 and SIM 2 on dual-SIM devices.
-4. Turn on **Auto-switch** in Settings and add the Wi-Fi networks / mobile SIMs where Private DNS should stay off.
+4. Turn on **Auto-switch** on the main screen and add the Wi-Fi networks / mobile SIMs where Private DNS should stay off.
 
 > **Note on Android's Saved Wi-Fi List:** Starting with Android 10, third-party apps cannot read the system's saved Wi-Fi list directly. DNS Switch records Wi-Fi networks as you connect to them under **Connected Wi-Fi Networks**, or lets you add any SSID manually.
 

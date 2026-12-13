@@ -3,8 +3,11 @@
     <string name="app_name">DNS Switch</string>
     <string name="dns_server">DNS-Server</string>
     <string name="custom_dns">Benutzerdefiniertes DNS</string>
+    <string name="status_off">Aus</string>
+    <string name="status_paused">Pausiert</string>
+    <string name="status_paused_sub">%1$s · vorübergehend aus</string>
+    <string name="status_paused_sub_generic">Vorübergehend aus</string>
     <string name="setup_warn">⚠ Einrichtung unvollständig. Tippen, um Berechtigungen in den Einstellungen zu erteilen</string>
-    <string name="auto_off_hint">Automatischer Wechsel ist aus · In den Einstellungen aktivieren</string>
     <string name="avail_nets">Verbundene WLAN-Netze</string>
     <string name="avail_sub">Netze, mit denen du dich verbindest, erscheinen hier</string>
     <string name="pick_net">Manuell hinzufügen</string>
@@ -12,9 +15,8 @@
     <string name="mobile_nets">Mobilfunknetze</string>
     <string name="mobile_sub">Privates DNS bei mobilen Daten aus</string>
     <string name="selected_nets">Ausgewählte Netzwerke</string>
-    <string name="selected_sub">Privates DNS in ausgewählten Netzwerken aus</string>
+    <string name="selected_sub">Privates DNS in diesen Netzwerken aus</string>
     <string name="no_selected">Keine Netzwerke ausgewählt</string>
-    <string name="long_press_remove">Netzwerk zum Entfernen lange drücken.</string>
     <string name="save">Speichern</string>
     <string name="cancel">Abbrechen</string>
     <string name="ok">OK</string>
@@ -29,7 +31,7 @@
     <string name="dns_hint">z. B. dns.adguard.com</string>
     <string name="quick_pick">Schnellauswahl</string>
     <string name="info_title">Funktionsweise</string>
-    <string name="info_body">Mit dem Schalter oben wird Privates DNS manuell ein- oder ausgeschaltet. Ist der automatische Wechsel in den Einstellungen aktiviert, wird Privates DNS in ausgewählten WLAN-Netzwerken oder Mobilfunknetzen mit aktiviertem Schalter vorübergehend ausgeschaltet und bleibt sonst eingeschaltet.</string>
+    <string name="info_body">Mit dem Schalter oben wird Privates DNS manuell ein- oder ausgeschaltet. Ist der automatische Wechsel aktiviert, wird Privates DNS in ausgewählten WLAN-Netzwerken oder Mobilfunknetzen mit aktiviertem Schalter vorübergehend pausiert und bleibt sonst eingeschaltet.</string>
     <string name="history">Verlauf</string>
     <string name="settings">Einstellungen</string>
     <string name="no_history">Noch kein Verlauf vorhanden.</string>
@@ -47,7 +49,8 @@
     <string name="open">Öffnen</string>
     <string name="copied">Befehl kopiert</string>
     <string name="auto_switch">Automatischer Wechsel</string>
-    <string name="auto_desc">Deaktiviert Privates DNS automatisch in ausgewählten Netzwerken und aktiviert es andernorts</string>
+    <string name="auto_on_short">Pausiert automatisch in ausgewählten Netzen</string>
+    <string name="auto_off_short">Aus · Regeln sind inaktiv</string>
     <string name="language">Sprache</string>
     <string name="lang_system">System</string>
     <string name="toast_loc_first">Zuerst Standortberechtigung erteilen (Einstellungen)</string>

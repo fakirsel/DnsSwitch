@@ -42,7 +42,7 @@ class MainActivity : Activity() {
     private var selOpen = false
     private var permissionsOpen = false
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, k ->
-        if (k == "paused") runOnUiThread { render() }
+        if (k == "paused" || k == "pausedBy") runOnUiThread { render() }
     }
     private var dnsHost = "dns.adguard.com"
     private var known = listOf<String>()
@@ -57,8 +57,10 @@ class MainActivity : Activity() {
     private val cRow = Color.parseColor("#1A2549")
     private val cSub = Color.parseColor("#9AA6C7")
     private val cGreen = Color.parseColor("#0FF5B7")
-    private val cSwitchOn = Color.parseColor("#2BD95A")
-    private val cSwitchOff = Color.parseColor("#FFA900")
+    private val cSwitchMainOn = Color.parseColor("#16D39A")
+    private val cSwitchRuleOn = Color.parseColor("#F59E0B")
+    private val cSwitchOff = Color.parseColor("#33416B")
+    private val cOffAccent = Color.parseColor("#8C9CC4")
     private val cBlue = Color.parseColor("#397BFF")
     private val cIcon = Color.parseColor("#3B9BFF")
     private val cWarn = Color.parseColor("#FFC456")
@@ -101,9 +103,9 @@ class MainActivity : Activity() {
     private fun weight() = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
     private fun style(sw: Switch, onColor: Int) {
         val st = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-        // Tüm switchler: açık #2BD95A, kapalı #FFA900
+        // Kapalı anahtarlar nötr koyu gri; açık renk göreve göre (yeşil/mavi/amber) ayrışır
         sw.thumbTintList = ColorStateList(st, intArrayOf(Color.WHITE, Color.WHITE))
-        sw.trackTintList = ColorStateList(st, intArrayOf(cSwitchOn, cSwitchOff))
+        sw.trackTintList = ColorStateList(st, intArrayOf(onColor, cSwitchOff))
     }
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_LONG).show()
 
@@ -199,9 +201,12 @@ class MainActivity : Activity() {
 
     private fun navItem(res: Int, label: String, click: () -> Unit): View = lin(false).apply {
         gravity = Gravity.CENTER
-        setPadding(0, dp(16), 0, dp(16))
+        setPadding(0, dp(10), 0, dp(10))
         contentDescription = label
-        addView(icon(res, Color.WHITE, 26))
+        addView(icon(res, Color.WHITE, 22))
+        addView(tv(label, 11f, Color.parseColor("#C8D3EE"), true).apply {
+            setPadding(0, dp(4), 0, 0)
+        })
         setOnClickListener { click() }
     }
 
@@ -224,27 +229,50 @@ class MainActivity : Activity() {
     private fun render() {
         content.removeAllViews()
 
-        // DNS Sunucusu
-        val accent = if (dnsOn) cGreen else cWarn
+        // DNS Sunucusu: 3 net durum (Aktif / Duraklatıldı / Elle Kapalı)
+        val paused = auto && dnsOn && prefs().getBoolean("paused", false)
+        val pausedBy = prefs().getString("pausedBy", "").orEmpty()
+        val accent = when {
+            !dnsOn -> cOffAccent
+            paused -> cSwitchRuleOn
+            else -> cGreen
+        }
+        val cardColors = when {
+            !dnsOn -> intArrayOf(Color.parseColor("#1B2340"), Color.parseColor("#13182B"))
+            paused -> intArrayOf(Color.parseColor("#35250B"), Color.parseColor("#161822"))
+            else -> intArrayOf(Color.parseColor("#0F3229"), Color.parseColor("#14171E"))
+        }
+        val iconFill = when {
+            !dnsOn -> Color.parseColor("#1C2545")
+            paused -> Color.parseColor("#3B290C")
+            else -> Color.parseColor("#102A2C")
+        }
+        val topLabel = when {
+            !dnsOn -> getString(R.string.status_off)
+            paused -> getString(R.string.status_paused)
+            else -> getString(R.string.dns_server)
+        }
+        val subText = if (paused) {
+            if (pausedBy.isNotBlank()) getString(R.string.status_paused_sub, pausedBy)
+            else getString(R.string.status_paused_sub_generic)
+        } else dnsHost
+        val subTextColor = if (paused) Color.parseColor("#FCD34D") else cSub
+
         val card = lin(true).apply {
             setPadding(dp(18), dp(20), dp(18), dp(20))
-            background = if (dnsOn) GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                intArrayOf(Color.parseColor("#0F3229"), Color.parseColor("#14171E"))).apply {
-                cornerRadius = dp(24).toFloat(); setStroke(dp(1), cGreen)
-            } else GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                intArrayOf(Color.parseColor("#3A2A10"), Color.parseColor("#14171E"))).apply {
-                cornerRadius = dp(24).toFloat(); setStroke(dp(1), cWarn)
+            background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, cardColors).apply {
+                cornerRadius = dp(24).toFloat(); setStroke(dp(1), accent)
             }
         }
         card.addView(icon(R.drawable.ic_shield, accent, 34).apply {
             setPadding(dp(14), dp(14), dp(14), dp(14))
             layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
-            background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Color.parseColor(if (dnsOn) "#102A2C" else "#33260F")); setStroke(dp(1), accent) }
+            background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(iconFill); setStroke(dp(1), accent) }
         })
         val col = lin(false).apply { setPadding(dp(16), 0, dp(8), 0) }
-        col.addView(tv(getString(R.string.dns_server), 13f, accent, true))
+        col.addView(tv(topLabel, 13f, accent, true))
         col.addView(tv(dnsName(dnsHost), 20f, Color.WHITE, true))
-        col.addView(tv(dnsHost, 14f, cSub))
+        col.addView(tv(subText, 13f, subTextColor))
         col.setOnClickListener { showDnsEditor() }
         card.addView(col, weight())
         card.addView(icon(R.drawable.ic_edit, cSub, 20).apply {
@@ -252,7 +280,7 @@ class MainActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(dp(32), dp(32))
             setOnClickListener { showDnsEditor() }
         })
-        val master = Switch(this).apply { isChecked = dnsOn; style(this, cGreen) }
+        val master = Switch(this).apply { isChecked = dnsOn; style(this, cSwitchMainOn) }
         master.setOnCheckedChangeListener { _, c -> dnsOn = c; save(); applyManual(); content.post { render() } }
         card.addView(master)
         content.addView(card, lp(4))
@@ -264,9 +292,62 @@ class MainActivity : Activity() {
             setPadding(dp(6), dp(8), dp(6), 0); setOnClickListener { showSettings() }
         }, lp(6))
 
-        val autoSub = getString(R.string.auto_off_hint)
-        val subColor = if (auto) cSub else cWarn
+        // Otomatik geçiş: ana ekranda kompakt tek satır
+        val autoCard = lin(true).apply {
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            background = rounded(cCard, if (auto) Color.parseColor("#2D488A") else cStroke, 18)
+        }
+        autoCard.addView(icon(R.drawable.ic_bolt, if (auto) cBlue else Color.parseColor("#6F7EA8"), 22))
+        val autoText = lin(false).apply { setPadding(dp(12), 0, dp(8), 0) }
+        autoText.addView(tv(getString(R.string.auto_switch), 15f, Color.WHITE, true))
+        autoText.addView(tv(getString(if (auto) R.string.auto_on_short else R.string.auto_off_short), 12f, if (auto) cSub else cWarn))
+        autoCard.addView(autoText, weight())
+        val autoSw = Switch(this).apply { isChecked = auto; style(this, cBlue) }
+        autoSw.setOnCheckedChangeListener { _, c ->
+            auto = c
+            save()
+            if (!c) applyManual()
+            content.post { render() }
+        }
+        autoCard.addView(autoSw)
+        content.addView(autoCard, lp(12))
+
         fun chev(open: Boolean) = icon(if (open) R.drawable.ic_expand_less else R.drawable.ic_expand_more, cSub)
+
+        // Seçili Ağlar (en sık kullanılan kart üstte)
+        val sel = moduleCard()
+        val sh = moduleHeader(R.drawable.ic_list, getString(R.string.selected_nets),
+            getString(R.string.selected_sub), cSub, chev(selOpen))
+        sh.setOnClickListener { selOpen = !selOpen; render() }
+        sel.addView(sh)
+        if (selOpen) {
+            if (saved.isEmpty()) sel.addView(tv(getString(R.string.no_selected), 14f, cSub).apply { setPadding(dp(4), dp(4), 0, dp(4)) }, lp(10))
+            for (s in saved.sortedBy { it.lowercase() }) sel.addView(savedRow(s), lp(8))
+        }
+        content.addView(sel, lp(12))
+
+        // Mobil Ağlar
+        val mob = moduleCard()
+        val mh = moduleHeader(R.drawable.ic_signal, getString(R.string.mobile_nets),
+            getString(R.string.mobile_sub), cSub, chev(mobileOpen))
+        mh.setOnClickListener { mobileOpen = !mobileOpen; render() }
+        mob.addView(mh)
+        if (mobileOpen) {
+            val simList = sims()
+            for (sim in simList) {
+                val sub = if (sim.isData) getString(R.string.sim_data) + (if (sim.roaming) " · " + getString(R.string.roaming) else "")
+                    else getString(R.string.sim_idle)
+                mob.addView(mobileRow(sim.name, sub, sim.slot.toString() in mobileSlots) { c ->
+                    if (c) mobileSlots += sim.slot.toString() else mobileSlots -= sim.slot.toString()
+                    save()
+                }, lp(10))
+            }
+            if (!hasPhone()) mob.addView(tv(getString(R.string.sim_hint), 12f, cWarn).apply {
+                setPadding(dp(4), dp(10), 0, 0)
+                setOnClickListener { requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 2) }
+            })
+        }
+        content.addView(mob, lp(12))
 
         // Bağlanılan Wi-Fi Ağları (uygulama/servis bağlanılan ağları burada biriktirir)
         val near = moduleCard()
@@ -285,43 +366,7 @@ class MainActivity : Activity() {
             if (known.isEmpty()) near.addView(tv(getString(R.string.refresh_hint), 13f, cSub).apply { setPadding(dp(4), dp(10), 0, dp(4)) })
             for (s in known) near.addView(knownRow(s, s == current), lp(6))
         }
-        content.addView(near, lp(14))
-
-        // Mobil Ağlar
-        val mob = moduleCard()
-        val mh = moduleHeader(R.drawable.ic_signal, getString(R.string.mobile_nets),
-            if (auto) getString(R.string.mobile_sub) else autoSub, subColor, chev(mobileOpen))
-        mh.setOnClickListener { mobileOpen = !mobileOpen; render() }
-        mob.addView(mh)
-        if (mobileOpen) {
-        val simList = sims()
-        for (sim in simList) {
-            val sub = if (sim.isData) getString(R.string.sim_data) + (if (sim.roaming) " · " + getString(R.string.roaming) else "")
-                else getString(R.string.sim_idle)
-            mob.addView(mobileRow(sim.name, sub, sim.slot.toString() in mobileSlots) { c ->
-                if (c) mobileSlots += sim.slot.toString() else mobileSlots -= sim.slot.toString()
-                save()
-            }, lp(10))
-        }
-        if (!hasPhone()) mob.addView(tv(getString(R.string.sim_hint), 12f, cWarn).apply {
-            setPadding(dp(4), dp(10), 0, 0)
-            setOnClickListener { requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 2) }
-        })
-        }
-        content.addView(mob, lp(14))
-
-        // Seçili Ağlar
-        val sel = moduleCard()
-        val sh = moduleHeader(R.drawable.ic_list, getString(R.string.selected_nets),
-            if (auto) getString(R.string.selected_sub) else autoSub, subColor, chev(selOpen))
-        sh.setOnClickListener { selOpen = !selOpen; render() }
-        sel.addView(sh)
-        if (selOpen) {
-            if (saved.isEmpty()) sel.addView(tv(getString(R.string.no_selected), 14f, cSub).apply { setPadding(dp(4), dp(4), 0, dp(4)) }, lp(10))
-            for (s in saved.sortedBy { it.lowercase() }) sel.addView(savedRow(s), lp(8))
-            sel.addView(tv(getString(R.string.long_press_remove), 12f, cSub).apply { gravity = Gravity.CENTER }, lp(12))
-        }
-        content.addView(sel, lp(14))
+        content.addView(near, lp(12))
     }
 
     private data class Sim(val slot: Int, val name: String, val isData: Boolean, val roaming: Boolean)
@@ -346,7 +391,7 @@ class MainActivity : Activity() {
             val roaming = info?.let {
                 runCatching { tm.createForSubscriptionId(it.subscriptionId).isNetworkRoaming }.getOrDefault(false)
             } ?: false
-            Sim(slot, "$slotName - $provider", info?.subscriptionId == dataId && info != null, roaming)
+            Sim(slot, "$slotName - $provider", info != null && info.subscriptionId == dataId, roaming)
         }
     }
 
@@ -357,7 +402,7 @@ class MainActivity : Activity() {
         t.addView(tv(title, 16f, Color.WHITE, true))
         if (sub != null) t.addView(tv(sub, 12f, cSub))
         r.addView(t, weight())
-        val sw = Switch(this).apply { isChecked = checked; style(this, cBlue) }
+        val sw = Switch(this).apply { isChecked = checked; style(this, cSwitchRuleOn) }
         sw.setOnCheckedChangeListener { _, c -> onChange(c) }
         r.addView(sw)
         return r
@@ -378,23 +423,34 @@ class MainActivity : Activity() {
         return h
     }
 
+    private fun confirmRemove(s: String) {
+        sheet(getString(R.string.remove_title), tv(getString(R.string.remove_msg, s), 15f, Color.WHITE),
+            getString(R.string.cancel), null, getString(R.string.remove), Color.parseColor("#E5484D")) {
+            saved.remove(s); disabled.remove(s); save(); readKnown(); render()
+        }
+    }
+
     private fun savedRow(s: String): View {
         val r = lin(true).apply { setPadding(dp(14), dp(12), dp(14), dp(12)); background = rounded(cRow, cStroke, 14) }
-        r.addView(icon(R.drawable.ic_wifi, cIcon, 28))
-        val t = lin(false).apply { setPadding(dp(14), 0, 0, 0) }
+        r.addView(icon(R.drawable.ic_wifi, cIcon, 26))
+        val t = lin(false).apply { setPadding(dp(12), 0, dp(8), 0) }
         t.addView(tv(s, 16f, Color.WHITE, true))
         r.addView(t, weight())
-        val sw = Switch(this).apply { isChecked = s !in disabled; style(this, cBlue) }
+        val del = icon(R.drawable.ic_delete, Color.parseColor("#F87171"), 18).apply {
+            setPadding(dp(7), dp(7), dp(7), dp(7))
+            layoutParams = LinearLayout.LayoutParams(dp(32), dp(32)).apply { rightMargin = dp(8) }
+            background = rounded(Color.parseColor("#2A1B2E"), Color.TRANSPARENT, 10)
+            contentDescription = getString(R.string.remove)
+            setOnClickListener { confirmRemove(s) }
+        }
+        r.addView(del)
+        val sw = Switch(this).apply { isChecked = s !in disabled; style(this, cSwitchRuleOn) }
         sw.setOnCheckedChangeListener { _, c ->
             if (c) disabled.remove(s) else disabled.add(s)
             save(); content.post { render() }
         }
         r.addView(sw)
-        r.setOnLongClickListener {
-            sheet(getString(R.string.remove_title), tv(getString(R.string.remove_msg, s), 15f, Color.WHITE),
-                getString(R.string.cancel), null, getString(R.string.remove), Color.parseColor("#E5484D")) { saved.remove(s); disabled.remove(s); save(); readKnown(); render() }
-            true
-        }
+        r.setOnLongClickListener { confirmRemove(s); true }
         return r
     }
 
@@ -548,17 +604,6 @@ class MainActivity : Activity() {
         var dref: Dialog? = null
         val body = lin(false)
 
-        // Otomatik geçiş kartı
-        val autoCard = lin(true).apply { setPadding(dp(14), dp(14), dp(14), dp(14)); background = rounded(cCard, cStroke) }
-        val at = lin(false).apply { setPadding(0, 0, dp(10), 0) }
-        at.addView(tv(getString(R.string.auto_switch), 16f, Color.WHITE, true))
-        at.addView(tv(getString(R.string.auto_desc), 12f, cSub))
-        autoCard.addView(at, weight())
-        val sw = Switch(this).apply { isChecked = auto; style(this, cBlue) }
-        sw.setOnCheckedChangeListener { _, c -> auto = c; save(); if (!c) applyManual(); render() }
-        autoCard.addView(sw)
-        body.addView(autoCard)
-
         // Dil seçimi: bayrak + dil adı içeren liste
         val langCard = moduleCard()
         val curLang = prefs().getString("lang", null) ?: defaultLang(this)
@@ -576,7 +621,7 @@ class MainActivity : Activity() {
         })
         langCard.addView(langRow)
         langCard.setOnClickListener { showLanguagePicker(curLang) }
-        body.addView(langCard, lp(12))
+        body.addView(langCard)
 
         // Açılır-kapanır İzinler kartı (diğer modüllerle aynı yapı)
         val permCard = moduleCard()

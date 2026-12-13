@@ -3,8 +3,11 @@
     <string name="app_name">DNS Switch</string>
     <string name="dns_server">Servidor DNS</string>
     <string name="custom_dns">DNS personalizado</string>
+    <string name="status_off">Desactivado</string>
+    <string name="status_paused">En pausa</string>
+    <string name="status_paused_sub">%1$s · desactivado temporalmente</string>
+    <string name="status_paused_sub_generic">Desactivado temporalmente</string>
     <string name="setup_warn">⚠ Configuración incompleta. Toca para completar los permisos en Ajustes</string>
-    <string name="auto_off_hint">Cambio automático desactivado · Actívalo en Ajustes</string>
     <string name="avail_nets">Redes Wi-Fi conectadas</string>
     <string name="avail_sub">Las redes a las que te conectas aparecen aquí</string>
     <string name="pick_net">Añadir manualmente</string>
@@ -12,9 +15,8 @@
     <string name="mobile_nets">Redes móviles</string>
     <string name="mobile_sub">DNS privado desactivado con datos móviles</string>
     <string name="selected_nets">Redes seleccionadas</string>
-    <string name="selected_sub">DNS privado desactivado en las redes seleccionadas</string>
+    <string name="selected_sub">DNS privado desactivado en estas redes</string>
     <string name="no_selected">No hay redes seleccionadas</string>
-    <string name="long_press_remove">Mantén pulsada una red para eliminarla.</string>
     <string name="save">Guardar</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">Aceptar</string>
@@ -29,7 +31,7 @@
     <string name="dns_hint">p. ej., dns.adguard.com</string>
     <string name="quick_pick">Selección rápida</string>
     <string name="info_title">Cómo funciona</string>
-    <string name="info_body">El interruptor superior activa o desactiva manualmente el DNS privado. Si el cambio automático está activado en Ajustes, el DNS privado se desactiva temporalmente en las redes Wi-Fi seleccionadas o en las redes móviles cuyo interruptor esté activado, y permanece activado en el resto.</string>
+    <string name="info_body">El interruptor superior activa o desactiva manualmente el DNS privado. Si el cambio automático está activado, el DNS privado se pausa temporalmente en las redes Wi-Fi seleccionadas o en las redes móviles cuyo interruptor esté activado, y permanece activado en el resto.</string>
     <string name="history">Historial</string>
     <string name="settings">Ajustes</string>
     <string name="no_history">Todavía no hay historial.</string>
@@ -47,7 +49,8 @@
     <string name="open">Abrir</string>
     <string name="copied">Comando copiado</string>
     <string name="auto_switch">Cambio automático</string>
-    <string name="auto_desc">Desactiva automáticamente el DNS privado en las redes seleccionadas y lo activa en las demás</string>
+    <string name="auto_on_short">Se pausa automáticamente en redes seleccionadas</string>
+    <string name="auto_off_short">Desactivado · Reglas inactivas</string>
     <string name="language">Idioma</string>
     <string name="lang_system">Sistema</string>
     <string name="toast_loc_first">Concede primero el permiso de ubicación (Ajustes)</string>

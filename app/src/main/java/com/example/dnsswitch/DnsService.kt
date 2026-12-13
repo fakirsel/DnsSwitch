@@ -79,7 +79,10 @@ class DnsService : Service() {
     private fun apply(onTargetWifi: Boolean, ssid: String?) {
         val p = Dns.prefs(this)
         val dnsOn = p.getBoolean("dnsOn", true)
-        p.edit().putBoolean("paused", dnsOn && onTargetWifi).apply()
+        val isPaused = dnsOn && onTargetWifi
+        p.edit().putBoolean("paused", isPaused).apply {
+            if (isPaused && !ssid.isNullOrBlank()) putString("pausedBy", ssid) else remove("pausedBy")
+        }.apply()
         when {
             !dnsOn -> Dns.set(this, false, getString(R.string.log_off_manual))
             onTargetWifi -> Dns.set(this, false, getString(R.string.log_off_net, ssid))
@@ -90,7 +93,7 @@ class DnsService : Service() {
     override fun onDestroy() {
         cb?.let { runCatching { cm.unregisterNetworkCallback(it) } }
         cellCb?.let { runCatching { cm.unregisterNetworkCallback(it) } }
-        Dns.prefs(this).edit().putBoolean("paused", false).apply()
+        Dns.prefs(this).edit().putBoolean("paused", false).remove("pausedBy").apply()
         super.onDestroy()
     }
 }
