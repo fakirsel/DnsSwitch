@@ -45,6 +45,9 @@
     <string name="perm_bg_need">Konum izni \'Her zaman\' olmalı</string>
     <string name="perm_phone">Telefon durumu izni</string>
     <string name="perm_phone_need">SIM\'leri ayrı görmek için gerekli</string>
+    <string name="perm_battery">Pil optimizasyonu</string>
+    <string name="perm_battery_ok">Kısıtlamasız</string>
+    <string name="perm_battery_need">Arka planda kapanmaması için kısıtlamasız olmalı</string>
     <string name="give">Ver</string>
     <string name="open">Aç</string>
     <string name="copied">Komut kopyalandı</string>

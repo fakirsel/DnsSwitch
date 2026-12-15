@@ -45,6 +45,9 @@
     <string name="perm_bg_need">Standort muss auf „Immer zulassen“ gesetzt sein</string>
     <string name="perm_phone">Telefonstatus-Berechtigung</string>
     <string name="perm_phone_need">Erforderlich, um jede SIM separat anzuzeigen</string>
+    <string name="perm_battery">Akkuoptimierung</string>
+    <string name="perm_battery_ok">Uneingeschränkt</string>
+    <string name="perm_battery_need">Auf uneingeschränkt setzen, damit der Dienst im Hintergrund aktiv bleibt</string>
     <string name="give">Erteilen</string>
     <string name="open">Öffnen</string>
     <string name="copied">Befehl kopiert</string>

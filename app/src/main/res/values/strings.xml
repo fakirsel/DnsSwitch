@@ -45,6 +45,9 @@
     <string name="perm_bg_need">Location must be set to “Allow all the time”</string>
     <string name="perm_phone">Phone state permission</string>
     <string name="perm_phone_need">Needed to list each SIM separately</string>
+    <string name="perm_battery">Battery optimization</string>
+    <string name="perm_battery_ok">Unrestricted</string>
+    <string name="perm_battery_need">Set to unrestricted so background switching stays active</string>
     <string name="give">Grant</string>
     <string name="open">Open</string>
     <string name="copied">Command copied</string>

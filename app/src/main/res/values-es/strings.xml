@@ -45,6 +45,9 @@
     <string name="perm_bg_need">La ubicación debe estar configurada como “Permitir siempre”</string>
     <string name="perm_phone">Permiso de estado del teléfono</string>
     <string name="perm_phone_need">Necesario para mostrar cada SIM por separado</string>
+    <string name="perm_battery">Optimización de batería</string>
+    <string name="perm_battery_ok">Sin restricciones</string>
+    <string name="perm_battery_need">Configurar sin restricciones para que no se detenga en segundo plano</string>
     <string name="give">Conceder</string>
     <string name="open">Abrir</string>
     <string name="copied">Comando copiado</string>

@@ -18,6 +18,7 @@ import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.net.wifi.WifiManager
 import android.os.Bundle
+import android.os.PowerManager
 import android.provider.Settings
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
@@ -343,6 +344,8 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         prefs().registerOnSharedPreferenceChangeListener(prefListener)
+        // Otomatik geçiş açıksa servisi canlı tut ve o anki aktif ağı anında senkronize et
+        if (auto) startForegroundService(Intent(this, DnsService::class.java))
         readKnown(); render()
     }
 
@@ -767,6 +770,7 @@ class MainActivity : Activity() {
     private fun showSettings() {
         val secure = checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
         val bgLoc = checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED
+        val batteryOk = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
         var dref: Dialog? = null
         val body = lin(false)
 
@@ -852,6 +856,12 @@ class MainActivity : Activity() {
             if (hasPhone()) getString(R.string.perm_granted) else getString(R.string.perm_phone_need), getString(R.string.give)) {
             dref?.dismiss()
             requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 2)
+        }, lp(8))
+        permContent.addView(permRow(batteryOk, getString(R.string.perm_battery),
+            if (batteryOk) getString(R.string.perm_battery_ok) else getString(R.string.perm_battery_need), getString(R.string.open)) {
+            dref?.dismiss()
+            runCatching { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+                .onFailure { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
         }, lp(8))
         permCard.addView(permContent)
         body.addView(permCard, lp(12))
