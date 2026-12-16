@@ -3,6 +3,10 @@
     <string name="app_name" translatable="false">DNS Switch</string>
     <string name="dns_server">DNS Sunucusu</string>
     <string name="custom_dns">Özel DNS</string>
+    <string name="status_off">Kapalı</string>
+    <string name="status_paused">Duraklatıldı</string>
+    <string name="status_paused_sub">%1$s · geçici olarak kapalı</string>
+    <string name="status_paused_sub_generic">Geçici olarak kapalı</string>
     <string name="setup_warn">⚠ Kurulum eksik. Dokun: Ayarlar\'dan izinleri tamamla</string>
     <string name="auto_off_hint">Otomatik geçiş kapalı · Ayarlar\'dan aç</string>
     <string name="avail_nets">Bağlanılan Wi-Fi Ağları</string>

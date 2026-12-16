@@ -3,6 +3,10 @@
     <string name="app_name">DNS Switch</string>
     <string name="dns_server">DNS-Server</string>
     <string name="custom_dns">Benutzerdefiniertes DNS</string>
+    <string name="status_off">Aus</string>
+    <string name="status_paused">Pausiert</string>
+    <string name="status_paused_sub">%1$s · vorübergehend aus</string>
+    <string name="status_paused_sub_generic">Vorübergehend aus</string>
     <string name="setup_warn">⚠ Einrichtung unvollständig. Tippen, um Berechtigungen in den Einstellungen zu erteilen</string>
     <string name="auto_off_hint">Automatischer Wechsel ist aus · In den Einstellungen aktivieren</string>
     <string name="avail_nets">Verbundene WLAN-Netze</string>

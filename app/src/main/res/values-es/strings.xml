@@ -3,6 +3,10 @@
     <string name="app_name">DNS Switch</string>
     <string name="dns_server">Servidor DNS</string>
     <string name="custom_dns">DNS personalizado</string>
+    <string name="status_off">Desactivado</string>
+    <string name="status_paused">En pausa</string>
+    <string name="status_paused_sub">%1$s · desactivado temporalmente</string>
+    <string name="status_paused_sub_generic">Desactivado temporalmente</string>
     <string name="setup_warn">⚠ Configuración incompleta. Toca para completar los permisos en Ajustes</string>
     <string name="auto_off_hint">Cambio automático desactivado · Actívalo en Ajustes</string>
     <string name="avail_nets">Redes Wi-Fi conectadas</string>
