@@ -52,7 +52,7 @@ DNS Switch, başka bir VPN uygulamasını engellemeden bu geçişi arka planda o
 3. **DNS Switch → Ayarlar → İzinler** bölümünden diğer Android izinlerini ver:
    - **Konum + Arka Plan Konumu ("Her zaman izin ver"):** Android'in arka planda bağlı Wi-Fi adını (SSID) okuması için gereklidir.
    - **Telefon Durumu (isteğe bağlı):** Çift SIM cihazlarda SIM 1 ve SIM 2'yi ayrı görmek için gereklidir.
-4. Ana ekrandan **Otomatik geçiş**'i aç ve Private DNS'in kapalı kalmasını istediğin Wi-Fi ağlarını / SIM hatlarını seç.
+4. Ayarlar'dan **Otomatik geçiş**'i aç ve Private DNS'in kapalı kalmasını istediğin Wi-Fi ağlarını / SIM hatlarını seç.
 
 > **Kayıtlı Wi-Fi Listesi Notu:** Android 10 ve sonrasında sistem, gizlilik nedeniyle uygulamaların telefondaki kayıtlı Wi-Fi listesini doğrudan okumasına izin vermez. DNS Switch, bağlandığın ağları **Bağlanılan Wi-Fi Ağları** altında otomatik biriktirir veya elle SSID eklemeni sağlar.
 

@@ -16,11 +16,11 @@ object Dns {
         p.edit().putString("hist", (listOf("$t  $msg") + old).take(30).joinToString("\n")).apply()
     }
 
-    /** Sistem Private DNS ayarını açar/kapatır. WRITE_SECURE_SETTINGS izni yoksa false döner. */
+    /** Private DNS'i açar/kapatır. Ayar yazma izni yoksa false döner. */
     fun set(c: Context, enable: Boolean, offReason: String? = null): Boolean {
         return try {
             val r = c.contentResolver
-            val host = prefs(c).getString("dns", "dns.adguard.com")!!.trim().ifEmpty { "dns.adguard.com" }
+            val host = prefs(c).getString("dns", "dns.adguard.com")!!.trim()
             val mode = if (enable) "hostname" else "off"
             if (enable && Settings.Global.getString(r, "private_dns_specifier") != host)
                 Settings.Global.putString(r, "private_dns_specifier", host)

@@ -18,7 +18,6 @@ import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.net.wifi.WifiManager
 import android.os.Bundle
-import android.os.PowerManager
 import android.provider.Settings
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
@@ -34,7 +33,7 @@ import java.util.Locale
 
 class MainActivity : Activity() {
 
-    /** Uygulamanın renk temasını tanımlayan renk paleti. */
+    /** Uygulamanın renk temasını tanımlayan görsel palet (çalışma mantığına dokunmaz). */
     private data class Palette(
         val id: String,
         val isLight: Boolean,
@@ -47,10 +46,8 @@ class MainActivity : Activity() {
         val text: Int,
         val sub: Int,
         val green: Int,
-        val switchMainOn: Int,
-        val switchRuleOn: Int,
+        val switchOn: Int,
         val switchOff: Int,
-        val offAccent: Int,
         val blue: Int,
         val btnBlue: Int,
         val btnGreen: Int,
@@ -60,25 +57,17 @@ class MainActivity : Activity() {
         val barIcon: Int,
         val warn: Int,
         val infoBg: Int,
-        val autoStroke: Int,
-        val boltOff: Int,
         val addBg: Int,
         val addStroke: Int,
         val addText: Int,
-        val delBg: Int,
-        val delIcon: Int,
         val sheetTop: Int,
         val sheetBottom: Int,
         val selectedRowBg: Int,
         val codeBg: Int,
         val codeText: Int,
-        val activeStart: Int,
-        val activeEnd: Int,
-        val activeIconBg: Int,
-        val pausedStart: Int,
-        val pausedEnd: Int,
-        val pausedIconBg: Int,
-        val pausedSub: Int,
+        val onStart: Int,
+        val onEnd: Int,
+        val onIconBg: Int,
         val offStart: Int,
         val offEnd: Int,
         val offIconBg: Int
@@ -91,25 +80,20 @@ class MainActivity : Activity() {
             card = Color.parseColor("#14171D"), stroke = Color.parseColor("#252A34"),
             row = Color.parseColor("#1B1F27"), text = Color.parseColor("#F4F4F5"),
             sub = Color.parseColor("#8E95A5"), green = Color.parseColor("#10B981"),
-            switchMainOn = Color.parseColor("#10B981"), switchRuleOn = Color.parseColor("#F59E0B"),
-            switchOff = Color.parseColor("#2C323F"), offAccent = Color.parseColor("#71717A"),
+            switchOn = Color.parseColor("#10B981"), switchOff = Color.parseColor("#2C323F"),
             blue = Color.parseColor("#3B82F6"), btnBlue = Color.parseColor("#2563EB"),
             btnGreen = Color.parseColor("#059669"), pillBg = Color.parseColor("#222732"),
             pillText = Color.parseColor("#F4F4F5"), icon = Color.parseColor("#A1A8B8"),
             barIcon = Color.parseColor("#E4E4E7"), warn = Color.parseColor("#F59E0B"),
-            infoBg = Color.parseColor("#1D212A"), autoStroke = Color.parseColor("#2E3B52"),
-            boltOff = Color.parseColor("#525866"), addBg = Color.parseColor("#1F293D"),
+            infoBg = Color.parseColor("#1D212A"), addBg = Color.parseColor("#1F293D"),
             addStroke = Color.parseColor("#33466B"), addText = Color.parseColor("#F4F4F5"),
-            delBg = Color.parseColor("#2C1B20"), delIcon = Color.parseColor("#F87171"),
             sheetTop = Color.parseColor("#181C24"), sheetBottom = Color.parseColor("#111318"),
             selectedRowBg = Color.parseColor("#222938"), codeBg = Color.parseColor("#0B0D11"),
             codeText = Color.parseColor("#10B981"),
-            activeStart = Color.parseColor("#0D221B"), activeEnd = Color.parseColor("#14171D"),
-            activeIconBg = Color.parseColor("#0F2920"),
-            pausedStart = Color.parseColor("#271D0C"), pausedEnd = Color.parseColor("#14171D"),
-            pausedIconBg = Color.parseColor("#2E210C"), pausedSub = Color.parseColor("#FCD34D"),
-            offStart = Color.parseColor("#181A20"), offEnd = Color.parseColor("#14171D"),
-            offIconBg = Color.parseColor("#1F222A")
+            onStart = Color.parseColor("#0D221B"), onEnd = Color.parseColor("#14171D"),
+            onIconBg = Color.parseColor("#0F2920"),
+            offStart = Color.parseColor("#271D0C"), offEnd = Color.parseColor("#14171D"),
+            offIconBg = Color.parseColor("#2E210C")
         )
         "light" -> Palette(
             id = "light", isLight = true, previewHex = "#F3F4F6",
@@ -117,25 +101,20 @@ class MainActivity : Activity() {
             card = Color.parseColor("#FFFFFF"), stroke = Color.parseColor("#E2E8F0"),
             row = Color.parseColor("#F8FAFC"), text = Color.parseColor("#0F172A"),
             sub = Color.parseColor("#64748B"), green = Color.parseColor("#059669"),
-            switchMainOn = Color.parseColor("#10B981"), switchRuleOn = Color.parseColor("#D97706"),
-            switchOff = Color.parseColor("#CBD5E1"), offAccent = Color.parseColor("#64748B"),
+            switchOn = Color.parseColor("#10B981"), switchOff = Color.parseColor("#CBD5E1"),
             blue = Color.parseColor("#2563EB"), btnBlue = Color.parseColor("#2563EB"),
             btnGreen = Color.parseColor("#059669"), pillBg = Color.parseColor("#E2E8F0"),
             pillText = Color.parseColor("#0F172A"), icon = Color.parseColor("#3B82F6"),
             barIcon = Color.parseColor("#1E293B"), warn = Color.parseColor("#D97706"),
-            infoBg = Color.parseColor("#E2E8F0"), autoStroke = Color.parseColor("#BFDBFE"),
-            boltOff = Color.parseColor("#94A3B8"), addBg = Color.parseColor("#EFF6FF"),
+            infoBg = Color.parseColor("#E2E8F0"), addBg = Color.parseColor("#EFF6FF"),
             addStroke = Color.parseColor("#BFDBFE"), addText = Color.parseColor("#1D4ED8"),
-            delBg = Color.parseColor("#FEE2E2"), delIcon = Color.parseColor("#DC2626"),
             sheetTop = Color.parseColor("#FFFFFF"), sheetBottom = Color.parseColor("#F8FAFC"),
             selectedRowBg = Color.parseColor("#E0ECFF"), codeBg = Color.parseColor("#0F172A"),
             codeText = Color.parseColor("#34D399"),
-            activeStart = Color.parseColor("#ECFDF5"), activeEnd = Color.parseColor("#FFFFFF"),
-            activeIconBg = Color.parseColor("#D1FAE5"),
-            pausedStart = Color.parseColor("#FFFBEB"), pausedEnd = Color.parseColor("#FFFFFF"),
-            pausedIconBg = Color.parseColor("#FEF3C7"), pausedSub = Color.parseColor("#B45309"),
-            offStart = Color.parseColor("#F1F5F9"), offEnd = Color.parseColor("#FFFFFF"),
-            offIconBg = Color.parseColor("#E2E8F0")
+            onStart = Color.parseColor("#ECFDF5"), onEnd = Color.parseColor("#FFFFFF"),
+            onIconBg = Color.parseColor("#D1FAE5"),
+            offStart = Color.parseColor("#FFFBEB"), offEnd = Color.parseColor("#FFFFFF"),
+            offIconBg = Color.parseColor("#FEF3C7")
         )
         else -> Palette(
             // Kuzey Grisi (Nordic Slate - varsayılan)
@@ -144,25 +123,20 @@ class MainActivity : Activity() {
             card = Color.parseColor("#1B2331"), stroke = Color.parseColor("#2E3A4F"),
             row = Color.parseColor("#222C3D"), text = Color.parseColor("#F1F5F9"),
             sub = Color.parseColor("#94A3B8"), green = Color.parseColor("#34D399"),
-            switchMainOn = Color.parseColor("#34D399"), switchRuleOn = Color.parseColor("#FBBF24"),
-            switchOff = Color.parseColor("#364359"), offAccent = Color.parseColor("#94A3B8"),
+            switchOn = Color.parseColor("#34D399"), switchOff = Color.parseColor("#364359"),
             blue = Color.parseColor("#60A5FA"), btnBlue = Color.parseColor("#3B82F6"),
             btnGreen = Color.parseColor("#10B981"), pillBg = Color.parseColor("#27344A"),
             pillText = Color.parseColor("#F1F5F9"), icon = Color.parseColor("#7DD3FC"),
             barIcon = Color.parseColor("#E2E8F0"), warn = Color.parseColor("#FBBF24"),
-            infoBg = Color.parseColor("#232E40"), autoStroke = Color.parseColor("#3D5680"),
-            boltOff = Color.parseColor("#64748B"), addBg = Color.parseColor("#243B5E"),
+            infoBg = Color.parseColor("#232E40"), addBg = Color.parseColor("#243B5E"),
             addStroke = Color.parseColor("#3B5E94"), addText = Color.parseColor("#F1F5F9"),
-            delBg = Color.parseColor("#32232B"), delIcon = Color.parseColor("#FCA5A5"),
             sheetTop = Color.parseColor("#1C2535"), sheetBottom = Color.parseColor("#141B27"),
             selectedRowBg = Color.parseColor("#263550"), codeBg = Color.parseColor("#101620"),
             codeText = Color.parseColor("#34D399"),
-            activeStart = Color.parseColor("#122B29"), activeEnd = Color.parseColor("#1B2331"),
-            activeIconBg = Color.parseColor("#13332F"),
-            pausedStart = Color.parseColor("#2D2614"), pausedEnd = Color.parseColor("#1B2331"),
-            pausedIconBg = Color.parseColor("#362D16"), pausedSub = Color.parseColor("#FDE68A"),
-            offStart = Color.parseColor("#1E2736"), offEnd = Color.parseColor("#1B2331"),
-            offIconBg = Color.parseColor("#253042")
+            onStart = Color.parseColor("#122B29"), onEnd = Color.parseColor("#1B2331"),
+            onIconBg = Color.parseColor("#13332F"),
+            offStart = Color.parseColor("#2D2614"), offEnd = Color.parseColor("#1B2331"),
+            offIconBg = Color.parseColor("#362D16")
         )
     }
 
@@ -178,7 +152,7 @@ class MainActivity : Activity() {
     private var selOpen = false
     private var permissionsOpen = false
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, k ->
-        if (k == "paused" || k == "pausedBy") runOnUiThread { render() }
+        if (k == "paused") runOnUiThread { render() }
     }
     private var dnsHost = "dns.adguard.com"
     private var known = listOf<String>()
@@ -228,9 +202,8 @@ class MainActivity : Activity() {
     }
     private fun lp(top: Int = 0) = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(top) }
     private fun weight() = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
-    private fun style(sw: Switch, onColor: Int) {
+    private fun style(sw: Switch, onColor: Int = th.switchOn) {
         val st = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-        // Kapalı anahtarlar nötr; açık renk göreve göre (yeşil/mavi/amber) ayrışır
         sw.thumbTintList = ColorStateList(st, intArrayOf(Color.WHITE, Color.WHITE))
         sw.trackTintList = ColorStateList(st, intArrayOf(onColor, th.switchOff))
     }
@@ -268,7 +241,7 @@ class MainActivity : Activity() {
     /** Otomatik geçiş kapalıyken üstteki anahtar/DNS değişikliğini doğrudan uygular. */
     private fun applyManual() {
         if (auto) return // servis uygular
-        if (!Dns.set(this, dnsOn, getString(R.string.log_off_manual))) toast(getString(R.string.toast_no_write))
+        if (!Dns.set(this, dnsOn)) toast(getString(R.string.toast_no_write))
     }
 
     /** Şu an bağlı olunan Wi-Fi adı (konum izni yoksa veya Wi-Fi'da değilse null). */
@@ -344,8 +317,6 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         prefs().registerOnSharedPreferenceChangeListener(prefListener)
-        // Otomatik geçiş açıksa servisi canlı tut ve o anki aktif ağı anında senkronize et
-        if (auto) startForegroundService(Intent(this, DnsService::class.java))
         readKnown(); render()
     }
 
@@ -362,50 +333,30 @@ class MainActivity : Activity() {
     private fun render() {
         content.removeAllViews()
 
-        // DNS Sunucusu: 3 net durum (Aktif / Duraklatıldı / Elle Kapalı)
-        val paused = auto && dnsOn && prefs().getBoolean("paused", false)
-        val pausedBy = prefs().getString("pausedBy", "").orEmpty()
-        val accent = when {
-            !dnsOn -> th.offAccent
-            paused -> th.switchRuleOn
-            else -> th.green
-        }
-        val cardColors = when {
-            !dnsOn -> intArrayOf(th.offStart, th.offEnd)
-            paused -> intArrayOf(th.pausedStart, th.pausedEnd)
-            else -> intArrayOf(th.activeStart, th.activeEnd)
-        }
-        val iconFill = when {
-            !dnsOn -> th.offIconBg
-            paused -> th.pausedIconBg
-            else -> th.activeIconBg
-        }
-        val topLabel = when {
-            !dnsOn -> getString(R.string.status_off)
-            paused -> getString(R.string.status_paused)
-            else -> getString(R.string.dns_server)
-        }
-        val subText = if (paused) {
-            if (pausedBy.isNotBlank()) getString(R.string.status_paused_sub, pausedBy)
-            else getString(R.string.status_paused_sub_generic)
-        } else dnsHost
-        val subTextColor = if (paused) th.pausedSub else th.sub
-
+        // DNS Sunucusu
+        val accent = if (dnsOn) th.green else th.warn
         val card = lin(true).apply {
             setPadding(dp(18), dp(20), dp(18), dp(20))
-            background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, cardColors).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                if (dnsOn) intArrayOf(th.onStart, th.onEnd) else intArrayOf(th.offStart, th.offEnd)
+            ).apply {
                 cornerRadius = dp(24).toFloat(); setStroke(dp(1), accent)
             }
         }
         card.addView(icon(R.drawable.ic_shield, accent, 34).apply {
             setPadding(dp(14), dp(14), dp(14), dp(14))
             layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
-            background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(iconFill); setStroke(dp(1), accent) }
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(if (dnsOn) th.onIconBg else th.offIconBg)
+                setStroke(dp(1), accent)
+            }
         })
         val col = lin(false).apply { setPadding(dp(16), 0, dp(8), 0) }
-        col.addView(tv(topLabel, 13f, accent, true))
+        col.addView(tv(getString(R.string.dns_server), 13f, accent, true))
         col.addView(tv(dnsName(dnsHost), 20f, th.text, true))
-        col.addView(tv(subText, 13f, subTextColor))
+        col.addView(tv(dnsHost, 14f, th.sub))
         col.setOnClickListener { showDnsEditor() }
         card.addView(col, weight())
         card.addView(icon(R.drawable.ic_edit, th.sub, 20).apply {
@@ -413,7 +364,7 @@ class MainActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(dp(32), dp(32))
             setOnClickListener { showDnsEditor() }
         })
-        val master = Switch(this).apply { isChecked = dnsOn; style(this, th.switchMainOn) }
+        val master = Switch(this).apply { isChecked = dnsOn; style(this, th.switchOn) }
         master.setOnCheckedChangeListener { _, c -> dnsOn = c; save(); applyManual(); content.post { render() } }
         card.addView(master)
         content.addView(card, lp(4))
@@ -425,62 +376,9 @@ class MainActivity : Activity() {
             setPadding(dp(6), dp(8), dp(6), 0); setOnClickListener { showSettings() }
         }, lp(6))
 
-        // Otomatik geçiş: ana ekranda kompakt tek satır
-        val autoCard = lin(true).apply {
-            setPadding(dp(14), dp(12), dp(14), dp(12))
-            background = rounded(th.card, if (auto) th.autoStroke else th.stroke, 18)
-        }
-        autoCard.addView(icon(R.drawable.ic_bolt, if (auto) th.blue else th.boltOff, 22))
-        val autoText = lin(false).apply { setPadding(dp(12), 0, dp(8), 0) }
-        autoText.addView(tv(getString(R.string.auto_switch), 15f, th.text, true))
-        autoText.addView(tv(getString(if (auto) R.string.auto_on_short else R.string.auto_off_short), 12f, if (auto) th.sub else th.warn))
-        autoCard.addView(autoText, weight())
-        val autoSw = Switch(this).apply { isChecked = auto; style(this, th.blue) }
-        autoSw.setOnCheckedChangeListener { _, c ->
-            auto = c
-            save()
-            if (!c) applyManual()
-            content.post { render() }
-        }
-        autoCard.addView(autoSw)
-        content.addView(autoCard, lp(12))
-
+        val autoSub = getString(R.string.auto_off_hint)
+        val subColor = if (auto) th.sub else th.warn
         fun chev(open: Boolean) = icon(if (open) R.drawable.ic_expand_less else R.drawable.ic_expand_more, th.sub)
-
-        // Seçili Ağlar (en sık kullanılan kart üstte)
-        val sel = moduleCard()
-        val sh = moduleHeader(R.drawable.ic_list, getString(R.string.selected_nets),
-            getString(R.string.selected_sub), th.sub, chev(selOpen))
-        sh.setOnClickListener { selOpen = !selOpen; render() }
-        sel.addView(sh)
-        if (selOpen) {
-            if (saved.isEmpty()) sel.addView(tv(getString(R.string.no_selected), 14f, th.sub).apply { setPadding(dp(4), dp(4), 0, dp(4)) }, lp(10))
-            for (s in saved.sortedBy { it.lowercase() }) sel.addView(savedRow(s), lp(8))
-        }
-        content.addView(sel, lp(12))
-
-        // Mobil Ağlar
-        val mob = moduleCard()
-        val mh = moduleHeader(R.drawable.ic_signal, getString(R.string.mobile_nets),
-            getString(R.string.mobile_sub), th.sub, chev(mobileOpen))
-        mh.setOnClickListener { mobileOpen = !mobileOpen; render() }
-        mob.addView(mh)
-        if (mobileOpen) {
-            val simList = sims()
-            for (sim in simList) {
-                val sub = if (sim.isData) getString(R.string.sim_data) + (if (sim.roaming) " · " + getString(R.string.roaming) else "")
-                    else getString(R.string.sim_idle)
-                mob.addView(mobileRow(sim.name, sub, sim.slot.toString() in mobileSlots) { c ->
-                    if (c) mobileSlots += sim.slot.toString() else mobileSlots -= sim.slot.toString()
-                    save()
-                }, lp(10))
-            }
-            if (!hasPhone()) mob.addView(tv(getString(R.string.sim_hint), 12f, th.warn).apply {
-                setPadding(dp(4), dp(10), 0, 0)
-                setOnClickListener { requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 2) }
-            })
-        }
-        content.addView(mob, lp(12))
 
         // Bağlanılan Wi-Fi Ağları (uygulama/servis bağlanılan ağları burada biriktirir)
         val near = moduleCard()
@@ -499,7 +397,43 @@ class MainActivity : Activity() {
             if (known.isEmpty()) near.addView(tv(getString(R.string.refresh_hint), 13f, th.sub).apply { setPadding(dp(4), dp(10), 0, dp(4)) })
             for (s in known) near.addView(knownRow(s, s == current), lp(6))
         }
-        content.addView(near, lp(12))
+        content.addView(near, lp(14))
+
+        // Mobil Ağlar
+        val mob = moduleCard()
+        val mh = moduleHeader(R.drawable.ic_signal, getString(R.string.mobile_nets),
+            if (auto) getString(R.string.mobile_sub) else autoSub, subColor, chev(mobileOpen))
+        mh.setOnClickListener { mobileOpen = !mobileOpen; render() }
+        mob.addView(mh)
+        if (mobileOpen) {
+            val simList = sims()
+            for (sim in simList) {
+                val sub = if (sim.isData) getString(R.string.sim_data) + (if (sim.roaming) " · " + getString(R.string.roaming) else "")
+                    else getString(R.string.sim_idle)
+                mob.addView(mobileRow(sim.name, sub, sim.slot.toString() in mobileSlots) { c ->
+                    if (c) mobileSlots += sim.slot.toString() else mobileSlots -= sim.slot.toString()
+                    save()
+                }, lp(10))
+            }
+            if (!hasPhone()) mob.addView(tv(getString(R.string.sim_hint), 12f, th.warn).apply {
+                setPadding(dp(4), dp(10), 0, 0)
+                setOnClickListener { requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 2) }
+            })
+        }
+        content.addView(mob, lp(14))
+
+        // Seçili Ağlar
+        val sel = moduleCard()
+        val sh = moduleHeader(R.drawable.ic_list, getString(R.string.selected_nets),
+            if (auto) getString(R.string.selected_sub) else autoSub, subColor, chev(selOpen))
+        sh.setOnClickListener { selOpen = !selOpen; render() }
+        sel.addView(sh)
+        if (selOpen) {
+            if (saved.isEmpty()) sel.addView(tv(getString(R.string.no_selected), 14f, th.sub).apply { setPadding(dp(4), dp(4), 0, dp(4)) }, lp(10))
+            for (s in saved.sortedBy { it.lowercase() }) sel.addView(savedRow(s), lp(8))
+            sel.addView(tv(getString(R.string.long_press_remove), 12f, th.sub).apply { gravity = Gravity.CENTER }, lp(12))
+        }
+        content.addView(sel, lp(14))
     }
 
     private data class Sim(val slot: Int, val name: String, val isData: Boolean, val roaming: Boolean)
@@ -535,7 +469,7 @@ class MainActivity : Activity() {
         t.addView(tv(title, 16f, th.text, true))
         if (sub != null) t.addView(tv(sub, 12f, th.sub))
         r.addView(t, weight())
-        val sw = Switch(this).apply { isChecked = checked; style(this, th.switchRuleOn) }
+        val sw = Switch(this).apply { isChecked = checked; style(this, th.switchOn) }
         sw.setOnCheckedChangeListener { _, c -> onChange(c) }
         r.addView(sw)
         return r
@@ -556,34 +490,23 @@ class MainActivity : Activity() {
         return h
     }
 
-    private fun confirmRemove(s: String) {
-        sheet(getString(R.string.remove_title), tv(getString(R.string.remove_msg, s), 15f, th.text),
-            getString(R.string.cancel), null, getString(R.string.remove), Color.parseColor("#E5484D")) {
-            saved.remove(s); disabled.remove(s); save(); readKnown(); render()
-        }
-    }
-
     private fun savedRow(s: String): View {
         val r = lin(true).apply { setPadding(dp(14), dp(12), dp(14), dp(12)); background = rounded(th.row, th.stroke, 14) }
-        r.addView(icon(R.drawable.ic_wifi, th.icon, 26))
-        val t = lin(false).apply { setPadding(dp(12), 0, dp(8), 0) }
+        r.addView(icon(R.drawable.ic_wifi, th.icon, 28))
+        val t = lin(false).apply { setPadding(dp(14), 0, 0, 0) }
         t.addView(tv(s, 16f, th.text, true))
         r.addView(t, weight())
-        val del = icon(R.drawable.ic_delete, th.delIcon, 18).apply {
-            setPadding(dp(7), dp(7), dp(7), dp(7))
-            layoutParams = LinearLayout.LayoutParams(dp(32), dp(32)).apply { rightMargin = dp(8) }
-            background = rounded(th.delBg, Color.TRANSPARENT, 10)
-            contentDescription = getString(R.string.remove)
-            setOnClickListener { confirmRemove(s) }
-        }
-        r.addView(del)
-        val sw = Switch(this).apply { isChecked = s !in disabled; style(this, th.switchRuleOn) }
+        val sw = Switch(this).apply { isChecked = s !in disabled; style(this, th.switchOn) }
         sw.setOnCheckedChangeListener { _, c ->
             if (c) disabled.remove(s) else disabled.add(s)
             save(); content.post { render() }
         }
         r.addView(sw)
-        r.setOnLongClickListener { confirmRemove(s); true }
+        r.setOnLongClickListener {
+            sheet(getString(R.string.remove_title), tv(getString(R.string.remove_msg, s), 15f, th.text),
+                getString(R.string.cancel), null, getString(R.string.remove), Color.parseColor("#E5484D")) { saved.remove(s); disabled.remove(s); save(); readKnown(); render() }
+            true
+        }
         return r
     }
 
@@ -770,9 +693,19 @@ class MainActivity : Activity() {
     private fun showSettings() {
         val secure = checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
         val bgLoc = checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED
-        val batteryOk = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
         var dref: Dialog? = null
         val body = lin(false)
+
+        // Otomatik geçiş kartı (orijinal çalışma düzeni)
+        val autoCard = lin(true).apply { setPadding(dp(14), dp(14), dp(14), dp(14)); background = rounded(th.card, th.stroke) }
+        val at = lin(false).apply { setPadding(0, 0, dp(10), 0) }
+        at.addView(tv(getString(R.string.auto_switch), 16f, th.text, true))
+        at.addView(tv(getString(R.string.auto_desc), 12f, th.sub))
+        autoCard.addView(at, weight())
+        val sw = Switch(this).apply { isChecked = auto; style(this, th.blue) }
+        sw.setOnCheckedChangeListener { _, c -> auto = c; save(); render() }
+        autoCard.addView(sw)
+        body.addView(autoCard)
 
         // Tema seçimi: Kuzey Grisi / Obsidyen / Açık
         val themeCard = moduleCard()
@@ -792,7 +725,7 @@ class MainActivity : Activity() {
         })
         themeCard.addView(themeRow)
         themeCard.setOnClickListener { showThemePicker(curTheme, dref) }
-        body.addView(themeCard)
+        body.addView(themeCard, lp(12))
 
         // Dil seçimi: bayrak + dil adı içeren liste
         val langCard = moduleCard()
@@ -856,12 +789,6 @@ class MainActivity : Activity() {
             if (hasPhone()) getString(R.string.perm_granted) else getString(R.string.perm_phone_need), getString(R.string.give)) {
             dref?.dismiss()
             requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 2)
-        }, lp(8))
-        permContent.addView(permRow(batteryOk, getString(R.string.perm_battery),
-            if (batteryOk) getString(R.string.perm_battery_ok) else getString(R.string.perm_battery_need), getString(R.string.open)) {
-            dref?.dismiss()
-            runCatching { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
-                .onFailure { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
         }, lp(8))
         permCard.addView(permContent)
         body.addView(permCard, lp(12))
