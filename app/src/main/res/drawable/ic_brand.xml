@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Pasif alt rota -->
+    <path
+        android:pathData="M9,32 H27 C33,32 35,45 44,45 H50"
+        android:strokeColor="#64748B"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M53,39.5 a5.5,5.5 0 1,0 0,11 a5.5,5.5 0 1,0 0,-11 z" />
+    <!-- Aktif üst rota -->
+    <path
+        android:pathData="M9,32 H27 C33,32 35,19 44,19 H50"
+        android:strokeColor="#10B981"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Giriş düğümü -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M9,26 a6,6 0 1,0 0,12 a6,6 0 1,0 0,-12 z" />
+    <!-- Aktif çıkış düğümü -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M53,12.5 a6.5,6.5 0 1,0 0,13 a6.5,6.5 0 1,0 0,-13 z" />
+</vector>

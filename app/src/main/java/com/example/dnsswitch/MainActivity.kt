@@ -306,8 +306,11 @@ class MainActivity : Activity() {
             setPadding(dp(16), dp(12), dp(16), dp(12))
         }
         val header = lin(true).apply { setPadding(dp(4), dp(4), dp(4), dp(8)) }
-        header.addView(icon(R.drawable.ic_wifi, th.icon, 36))
-        header.addView(tv("DNS Switch", 26f, th.text, true).apply { setPadding(dp(14), 0, 0, 0) }, weight())
+        header.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_brand)
+            layoutParams = LinearLayout.LayoutParams(dp(36), dp(36))
+        })
+        header.addView(tv("DNS Switch", 26f, th.text, true).apply { setPadding(dp(12), 0, 0, 0) }, weight())
         header.addView(icon(R.drawable.ic_info, th.text, 22).apply {
             setPadding(dp(8), dp(8), dp(8), dp(8))
             layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
@@ -333,7 +336,7 @@ class MainActivity : Activity() {
             window.insetsController?.setSystemBarsAppearance(if (th.isLight) mask else 0, mask)
         }
         if (rootPermissionRequestPending) root.post {
-            requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.POST_NOTIFICATIONS), 1)
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1)
         }
     }
 
@@ -844,7 +847,7 @@ class MainActivity : Activity() {
         permContent.addView(permRow(hasLoc(), getString(R.string.perm_loc),
             if (hasLoc()) getString(R.string.perm_granted) else getString(R.string.perm_loc_need), getString(R.string.give)) {
             dref?.dismiss()
-            requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.POST_NOTIFICATIONS), 1)
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1)
         }, lp(8))
         permContent.addView(permRow(bgLoc, getString(R.string.perm_bg),
             if (bgLoc) getString(R.string.perm_granted) else getString(R.string.perm_bg_need), getString(R.string.open)) {
