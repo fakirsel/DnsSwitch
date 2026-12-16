@@ -63,9 +63,9 @@ DNS Switch, başka bir VPN uygulamasını engellemeden bu geçişi arka planda o
 | İzin | Amaç |
 | :--- | :--- |
 | `WRITE_SECURE_SETTINGS` | Android'in `private_dns_mode` ve `private_dns_specifier` ayarlarını değiştirir (ADB ile bir kez verilir). |
-| `ACCESS_FINE_LOCATION` & `ACCESS_BACKGROUND_LOCATION` | Arka planda bağlı Wi-Fi ağının adını (SSID) okumak için Android tarafından zorunlu tutulur. |
+| `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` / `ACCESS_BACKGROUND_LOCATION` | Arka planda bağlı Wi-Fi ağının adını (SSID) okumak için Android tarafından zorunlu tutulur. |
 | `READ_PHONE_STATE` | Çift SIM cihazlarda aktif mobil veri SIM yuvasını (SIM 1 / SIM 2) belirler. |
-| `FOREGROUND_SERVICE` / `POST_NOTIFICATIONS` | Arka plandaki hafif ağ dinleyicisinin sistem tarafından kapatılmasını önler. |
+| `FOREGROUND_SERVICE` | Arka plandaki hafif ağ dinleyicisinin sistem tarafından kapatılmasını önler (Android 13+ cihazlarda bildirim izni istemez). |
 | `RECEIVE_BOOT_COMPLETED` | Telefon yeniden açıldığında otomatik geçiş açıksa servisi tekrar başlatır. |
 
 Uygulama `INTERNET` izni istemez; cihaz dışına hiçbir veri göndermez.

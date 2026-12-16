@@ -63,9 +63,9 @@ DNS Switch handles this automatically in the background without occupying Androi
 | Permission | Purpose |
 | :--- | :--- |
 | `WRITE_SECURE_SETTINGS` | Modifies Android's `private_dns_mode` and `private_dns_specifier` (granted once via ADB). |
-| `ACCESS_FINE_LOCATION` & `ACCESS_BACKGROUND_LOCATION` | Required by Android OS to read the active Wi-Fi SSID while running in the background. |
+| `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` / `ACCESS_BACKGROUND_LOCATION` | Required by Android OS to read the active Wi-Fi SSID while running in the background. |
 | `READ_PHONE_STATE` | Identifies the active data SIM slot (SIM 1 / SIM 2) for per-SIM rules. |
-| `FOREGROUND_SERVICE` / `POST_NOTIFICATIONS` | Keeps the lightweight network listener alive in the background. |
+| `FOREGROUND_SERVICE` | Keeps the lightweight network listener alive in the background (no notification permission requested on Android 13+). |
 | `RECEIVE_BOOT_COMPLETED` | Restarts auto-switch after a device reboot (only if enabled). |
 
 No `INTERNET` permission is requested — the app never communicates over the network.
